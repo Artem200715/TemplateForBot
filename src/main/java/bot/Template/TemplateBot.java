@@ -13,7 +13,6 @@ public class TemplateBot implements SpringLongPollingBot {
     // в application.properties мы пишем токен нашего бота, полученный от BotFather
     @Value("${bot.token}")
     private String token;
-   //
     public TemplateBot(UpdateConsumer updateConsumer) {
         this.updateConsumer = updateConsumer;
     }
