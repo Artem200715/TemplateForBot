@@ -18,18 +18,27 @@
 
     FLUSH PRIVILEGES;
 
-После этого нужно настроить подключение нашего Hibernate к MariaDB, для этого
-в application properties нам нужно добавить следующие строчки:
+Обязательно заполните secrets.env:
 
-    spring.datasource.url=jdbc:mariadb://localhost:3306/свое_название
-    spring.datasource.username=свой_юзернейм
-    spring.datasource.password=свой_пароль
-    spring.jpa.hibernate.ddl-auto=update
-    spring.jpa.show-sql=true
-    spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.MariaDBDialect
+    BOT_TOKEN=ТВОЙ_ТОКЕН
+    DB_URL=jdbc:mariadb://localhost:3306/названиебд
+    DB_USER=ТВОЙ_ЮЗЕРНЕЙМ
+    DB_PASSWORD=ТВОЙ_ПАРОЛЬ
 
+
+Ну и после уже создания нашего бота, для запуска его на хостинге нужно сделать его jar файлом, для этого сначала в терминале вписываете такую команду:
+
+    .\mvnw.cmd clean package -DskipTests
+
+Для проверки можно запустить:
+
+    java -jar target\НАЗВАНИЕ_ВАШЕГО_.jar_ФАЙЛА
 ## Примечание 1
 данные подсказки предназначены для версии java 25
 
 ## Примечание 2
 Лучше не запускать код пока не заполнишь все классы в папке db
+
+## Примечание 3
+
+ЭТО ИНСТРУКЦИЯ ДЛЯ ВИНДОВС
